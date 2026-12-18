@@ -1,0 +1,15 @@
+[Unit]
+Description=Servidor Minecraft Bedrock en Tmux
+After=network.target
+
+[Service]
+Type=forking
+User=tu_usuario
+WorkingDirectory=/home/tu_usuario/MC/MC
+Environment="LD_LIBRARY_PATH=/home/tu_usuario/MC/MC"
+ExecStart=/usr/bin/tmux new-session -d -s mc /home/tu_usuario/MC/MC/bedrock_server
+ExecStop=/usr/bin/tmux send-keys -t mc stop Enter
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
