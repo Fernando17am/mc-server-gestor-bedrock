@@ -348,8 +348,8 @@ HTML_TEMPLATE = """
                         <div>
                             <label>Protocolo de transporte (transport)</label>
                             <select name="transport">
-                                <option value="raknet" {% if props.get('transport', 'raknet') == 'raknet' %}selected{% endif %}>raknet (Recomendado playit.gg)</option>
-                                <option value="nethernet" {% if props.get('transport') == 'nethernet' %}selected{% endif %}>nethernet</option>
+                                <option value="nethernet" {% if props.get('transport', 'nethernet') == 'nethernet' %}selected{% endif %}>nethernet (Por defecto)</option>
+                                <option value="raknet" {% if props.get('transport') == 'raknet' %}selected{% endif %}>raknet </option>
                             </select>
                         </div>
                         <div>
