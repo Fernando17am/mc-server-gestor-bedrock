@@ -19,6 +19,23 @@ BEH_JSON = os.path.join(BASE_HOME, "MC/MC/worlds/Bedrock level/world_behavior_pa
 PROP_FILE = os.path.join(BASE_HOME, "MC/MC/server.properties")
 UPLOAD_TEMP = os.path.join(MC_SERVER_DIR, "mc_upload_temp")
 
+BOOL_KEYS = [
+    'allow-list', 'allow-cheats', 'online-mode', 'force-gamemode',
+    'enable-lan-visibility', 'texturepack-required', 'content-log-file-enabled',
+    'content-log-console-output-enabled', 'server-authoritative-movement-strict',
+    'server-authoritative-dismount-strict', 'server-authoritative-entity-interactions-strict',
+    'disable-player-interaction', 'client-side-chunk-generation-enabled',
+    'block-network-ids-are-hashes', 'disable-persona', 'eula', 'disable-custom-skins',
+    'allow-outbound-script-debugging', 'allow-inbound-script-debugging',
+    'enable-profiler', 'enable-editor-network-metrics', 'convert-world-to-editor-project'
+]
+
+TEXT_OR_SELECT_KEYS = [
+    'server-name', 'level-name', 'level-seed', 'gamemode', 'difficulty',
+    'max-players', 'view-distance', 'tick-distance', 'server-port', 'server-portv6',
+    'default-player-permission-level', 'level-type'
+]
+
 HTML_TEMPLATE = """
 <!DOCTYPE html>
 <html>
@@ -100,6 +117,13 @@ HTML_TEMPLATE = """
         .list-heading h3 { margin-bottom: 8px; }
         .count { color: var(--muted); font-size: 12px; }
         .empty-state { padding: 18px; border: 1px dashed #496147; border-radius: 9px; color: var(--muted); text-align: center; }
+        .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+        .quick-card { padding: 14px; border: 1px solid #354b3a; border-radius: 10px; background: var(--panel-soft); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .quick-card span { font-size: 13px; font-weight: 700; }
+        .quick-card small { display: block; color: var(--muted); font-weight: 400; margin-top: 2px; }
+        .btn-toggle-on { background: linear-gradient(#8bd467, #5f9e45); color: #10200d; min-width: 105px; }
+        .btn-toggle-off { background: #854840; color: #f8e8e6; min-width: 105px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 16px; }
         .console-screen { min-height: 220px; max-height: 360px; overflow: auto; padding: 14px; border: 1px solid #354b3a; border-radius: 9px; background: #0b100d; color: #c9e7bf; font: 12px/1.55 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
         .console-form { display: flex; gap: 8px; align-items: center; }
         .console-form input { flex: 1; min-width: 0; margin: 0; }
@@ -183,51 +207,124 @@ HTML_TEMPLATE = """
 
         {% if tipo == 'propiedades' %}
             <div class="box">
-                <h3>Configuración del servidor</h3>
-                <p class="subtitle">Ajusta el nombre, el modo de juego y las opciones de tu mundo.</p>
+                <h3>Botones rápidos</h3>
+                <p class="subtitle">Activa o desactiva las opciones principales al instante. Reinicia el servidor para aplicar los cambios.</p>
                 <form method="POST">
                     <input type="hidden" name="tipo_actual" value="propiedades">
-                    
-                    <label>server-name:</label>
-                    <input type="text" name="server-name" value="{{ props.get('server-name', '') }}">
+                    <div class="quick-grid">
+                        <div class="quick-card">
+                            <div><span>Lista blanca (allow-list)</span><small>{{ 'Activada' if props.get('allow-list') == 'true' else 'Desactivada' }}</small></div>
+                            <button type="submit" name="accion" value="toggle_allow-list" class="{{ 'btn-toggle-on' if props.get('allow-list') == 'true' else 'btn-toggle-off' }}">
+                                {{ 'ON' if props.get('allow-list') == 'true' else 'OFF' }}
+                            </button>
+                        </div>
+                        <div class="quick-card">
+                            <div><span>Trucos (allow-cheats)</span><small>{{ 'Activados' if props.get('allow-cheats') == 'true' else 'Desactivados' }}</small></div>
+                            <button type="submit" name="accion" value="toggle_allow-cheats" class="{{ 'btn-toggle-on' if props.get('allow-cheats') == 'true' else 'btn-toggle-off' }}">
+                                {{ 'ON' if props.get('allow-cheats') == 'true' else 'OFF' }}
+                            </button>
+                        </div>
+                        <div class="quick-card">
+                            <div><span>Modo online (Xbox Live)</span><small>{{ 'Activado' if props.get('online-mode') == 'true' else 'Desactivado' }}</small></div>
+                            <button type="submit" name="accion" value="toggle_online-mode" class="{{ 'btn-toggle-on' if props.get('online-mode') == 'true' else 'btn-toggle-off' }}">
+                                {{ 'ON' if props.get('online-mode') == 'true' else 'OFF' }}
+                            </button>
+                        </div>
+                        <div class="quick-card">
+                            <div><span>Forzar modo de juego</span><small>{{ 'Activado' if props.get('force-gamemode') == 'true' else 'Desactivado' }}</small></div>
+                            <button type="submit" name="accion" value="toggle_force-gamemode" class="{{ 'btn-toggle-on' if props.get('force-gamemode') == 'true' else 'btn-toggle-off' }}">
+                                {{ 'ON' if props.get('force-gamemode') == 'true' else 'OFF' }}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
 
-                    <label>gamemode:</label>
-                    <select name="gamemode">
-                        <option value="survival" {% if props.get('gamemode') == 'survival' %}selected{% endif %}>survival</option>
-                        <option value="creative" {% if props.get('gamemode') == 'creative' %}selected{% endif %}>creative</option>
-                        <option value="adventure" {% if props.get('gamemode') == 'adventure' %}selected{% endif %}>adventure</option>
-                    </select>
+            <div class="box">
+                <h3>Configuración completa del servidor y mundo</h3>
+                <p class="subtitle">Ajusta el nombre del mundo, la semilla, el modo de juego, la dificultad y el resto de parámetros de <code>server.properties</code>.</p>
+                <form method="POST">
+                    <input type="hidden" name="tipo_actual" value="propiedades">
+                    <div class="grid-2">
+                        <div>
+                            <label>Nombre del servidor (server-name):</label>
+                            <input type="text" name="server-name" value="{{ props.get('server-name', '') }}">
+                        </div>
+                        <div>
+                            <label>Nombre del mundo (level-name):</label>
+                            <input type="text" name="level-name" value="{{ props.get('level-name', 'Bedrock level') }}">
+                        </div>
+                        <div>
+                            <label>Semilla del mundo (level-seed):</label>
+                            <input type="text" name="level-seed" value="{{ props.get('level-seed', '') }}" placeholder="Vacío para aleatoria">
+                        </div>
+                        <div>
+                            <label>Tipo de mundo (level-type):</label>
+                            <select name="level-type">
+                                <option value="DEFAULT" {% if props.get('level-type', 'DEFAULT') == 'DEFAULT' %}selected{% endif %}>DEFAULT (Normal)</option>
+                                <option value="FLAT" {% if props.get('level-type') == 'FLAT' %}selected{% endif %}>FLAT (Plano)</option>
+                                <option value="LEGACY" {% if props.get('level-type') == 'LEGACY' %}selected{% endif %}>LEGACY</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Modo de juego (gamemode):</label>
+                            <select name="gamemode">
+                                <option value="survival" {% if props.get('gamemode') == 'survival' %}selected{% endif %}>Supervivencia (survival)</option>
+                                <option value="creative" {% if props.get('gamemode') == 'creative' %}selected{% endif %}>Creativo (creative)</option>
+                                <option value="adventure" {% if props.get('gamemode') == 'adventure' %}selected{% endif %}>Aventura (adventure)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Dificultad (difficulty):</label>
+                            <select name="difficulty">
+                                <option value="peaceful" {% if props.get('difficulty') == 'peaceful' %}selected{% endif %}>Pacífico (peaceful)</option>
+                                <option value="easy" {% if props.get('difficulty') == 'easy' %}selected{% endif %}>Fácil (easy)</option>
+                                <option value="normal" {% if props.get('difficulty') == 'normal' %}selected{% endif %}>Normal (normal)</option>
+                                <option value="hard" {% if props.get('difficulty') == 'hard' %}selected{% endif %}>Difícil (hard)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Permiso por defecto (default-player-permission-level):</label>
+                            <select name="default-player-permission-level">
+                                <option value="visitor" {% if props.get('default-player-permission-level') == 'visitor' %}selected{% endif %}>visitor</option>
+                                <option value="member" {% if props.get('default-player-permission-level', 'member') == 'member' %}selected{% endif %}>member</option>
+                                <option value="operator" {% if props.get('default-player-permission-level') == 'operator' %}selected{% endif %}>operator</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Máximo de jugadores (max-players):</label>
+                            <input type="number" name="max-players" value="{{ props.get('max-players', '10') }}">
+                        </div>
+                        <div>
+                            <label>Distancia de visión (view-distance):</label>
+                            <input type="number" name="view-distance" value="{{ props.get('view-distance', '32') }}">
+                        </div>
+                        <div>
+                            <label>Distancia de simulación (tick-distance):</label>
+                            <input type="number" name="tick-distance" value="{{ props.get('tick-distance', '4') }}">
+                        </div>
+                        <div>
+                            <label>Puerto IPv4 (server-port):</label>
+                            <input type="number" name="server-port" value="{{ props.get('server-port', '19132') }}">
+                        </div>
+                        <div>
+                            <label>Puerto IPv6 (server-portv6):</label>
+                            <input type="number" name="server-portv6" value="{{ props.get('server-portv6', '19133') }}">
+                        </div>
+                    </div>
 
-                    <label>difficulty:</label>
-                    <select name="difficulty">
-                        <option value="peaceful" {% if props.get('difficulty') == 'peaceful' %}selected{% endif %}>peaceful</option>
-                        <option value="easy" {% if props.get('difficulty') == 'easy' %}selected{% endif %}>easy</option>
-                        <option value="normal" {% if props.get('difficulty') == 'normal' %}selected{% endif %}>normal</option>
-                        <option value="hard" {% if props.get('difficulty') == 'hard' %}selected{% endif %}>hard</option>
-                    </select>
-
-                    <label>max-players:</label>
-                    <input type="number" name="max-players" value="{{ props.get('max-players', '10') }}">
-
-                    <label>view-distance:</label>
-                    <input type="number" name="view-distance" value="{{ props.get('view-distance', '32') }}">
-
-                    {% for key in [
-                        'force-gamemode', 'allow-cheats', 'online-mode', 'allow-list', 
-                        'enable-lan-visibility', 'texturepack-required', 'content-log-file-enabled', 
-                        'content-log-console-output-enabled', 'server-authoritative-movement-strict', 
-                        'server-authoritative-dismount-strict', 'server-authoritative-entity-interactions-strict', 
-                        'disable-player-interaction', 'client-side-chunk-generation-enabled', 
-                        'block-network-ids-are-hashes', 'disable-persona', 'eula', 'disable-custom-skins', 
-                        'allow-outbound-script-debugging', 'allow-inbound-script-debugging', 
-                        'enable-profiler', 'enable-editor-network-metrics', 'convert-world-to-editor-project'
-                    ] %}
-                        <label>{{ key }}:</label>
-                        <select name="{{ key }}">
-                            <option value="true" {% if props.get(key) == 'true' %}selected{% endif %}>true</option>
-                            <option value="false" {% if props.get(key) == 'false' %}selected{% endif %}>false</option>
-                        </select>
-                    {% endfor %}
+                    <div class="list-heading"><h3>Opciones avanzadas (true / false)</h3></div>
+                    <div class="grid-2">
+                        {% for key in bool_keys %}
+                            <div>
+                                <label>{{ key }}:</label>
+                                <select name="{{ key }}">
+                                    <option value="true" {% if props.get(key) == 'true' %}selected{% endif %}>true (Activado)</option>
+                                    <option value="false" {% if props.get(key) == 'false' %}selected{% endif %}>false (Desactivado)</option>
+                                </select>
+                            </div>
+                        {% endfor %}
+                    </div>
 
                     <button type="submit" name="accion" value="guardar_props" class="btn-save">💾 Guardar server.properties</button>
                 </form>
@@ -419,8 +516,8 @@ def obtener_packs(folder):
                     h = d.get("header", {})
                     nombre_raw = h.get("name", carpeta)
                     packs.append({
-                        "name": limpiar_nombre(nombre_raw), 
-                        "uuid": h.get("uuid"), 
+                        "name": limpiar_nombre(nombre_raw),
+                        "uuid": h.get("uuid"),
                         "version": h.get("version", [1,0,0])
                     })
             except: pass
@@ -454,19 +551,27 @@ def leer_propiedades():
 
 def guardar_propiedades(nuevos_valores):
     if not os.path.exists(PROP_FILE): return
-    lineas = []
     with open(PROP_FILE, 'r', encoding='utf-8') as f:
         lineas = f.readlines()
-    
+
+    claves_escritas = set()
+    nuevas_lineas = []
+    for line in lineas:
+        stripped = line.strip()
+        if stripped and not stripped.startswith('#') and '=' in stripped:
+            k = stripped.split('=', 1)[0].strip()
+            if k in nuevos_valores and nuevos_valores[k] is not None:
+                nuevas_lineas.append(f"{k}={nuevos_valores[k]}\n")
+                claves_escritas.add(k)
+                continue
+        nuevas_lineas.append(line)
+
+    for k, v in nuevos_valores.items():
+        if k not in claves_escritas and v is not None:
+            nuevas_lineas.append(f"{k}={v}\n")
+
     with open(PROP_FILE, 'w', encoding='utf-8') as f:
-        for line in lineas:
-            stripped = line.strip()
-            if stripped and not stripped.startswith('#') and '=' in stripped:
-                k = stripped.split('=', 1)[0].strip()
-                if k in nuevos_valores:
-                    f.write(f"{k}={nuevos_valores[k]}\n")
-                    continue
-            f.write(line)
+        f.writelines(nuevas_lineas)
 
 activos_cache = []
 
@@ -482,28 +587,24 @@ def index():
     props = {}
 
     if tipo == 'propiedades':
-        if request.method == 'POST' and request.form.get('accion') == 'guardar_props':
-            nuevos_valores = {
-                "server-name": request.form.get("server-name"),
-                "gamemode": request.form.get("gamemode"),
-                "difficulty": request.form.get("difficulty"),
-                "max-players": request.form.get("max-players"),
-                "view-distance": request.form.get("view-distance")
-            }
-            for key in [
-                'force-gamemode', 'allow-cheats', 'online-mode', 'allow-list', 
-                'enable-lan-visibility', 'texturepack-required', 'content-log-file-enabled', 
-                'content-log-console-output-enabled', 'server-authoritative-movement-strict', 
-                'server-authoritative-dismount-strict', 'server-authoritative-entity-interactions-strict', 
-                'disable-player-interaction', 'client-side-chunk-generation-enabled', 
-                'block-network-ids-are-hashes', 'disable-persona', 'eula', 'disable-custom-skins', 
-                'allow-outbound-script-debugging', 'allow-inbound-script-debugging', 
-                'enable-profiler', 'enable-editor-network-metrics', 'convert-world-to-editor-project'
-            ]:
-                nuevos_valores[key] = request.form.get(key)
-
+        accion = request.form.get('accion', '') if request.method == 'POST' else ''
+        if accion.startswith('toggle_'):
+            key = accion.replace('toggle_', '', 1)
+            if key in BOOL_KEYS:
+                actual = leer_propiedades().get(key, 'false')
+                nuevo = 'false' if actual == 'true' else 'true'
+                guardar_propiedades({key: nuevo})
+                mensaje = f"¡{key} cambiado a {nuevo}! Reinicia el servidor para aplicar."
+        elif accion == 'guardar_props':
+            nuevos_valores = {}
+            for key in TEXT_OR_SELECT_KEYS:
+                if key in request.form:
+                    nuevos_valores[key] = request.form.get(key)
+            for key in BOOL_KEYS:
+                if key in request.form:
+                    nuevos_valores[key] = request.form.get(key)
             guardar_propiedades(nuevos_valores)
-            mensaje = "¡server.properties actualizado correctamente!"
+            mensaje = "¡server.properties actualizado correctamente! Reinicia el servidor para aplicar cambios."
         props = leer_propiedades()
     else:
         folder = RES_FOLDER if tipo == 'recursos' else BEH_FOLDER
@@ -512,28 +613,28 @@ def index():
 
         if request.method == 'POST':
             accion = request.form.get('accion', '')
-            
+
             if accion == 'subir':
                 f = request.files.get('pack_file')
                 if f:
                     os.makedirs(UPLOAD_TEMP, exist_ok=True)
                     zip_path = os.path.join(UPLOAD_TEMP, f.filename)
                     f.save(zip_path)
-                    
+
                     extract_dir = os.path.join(UPLOAD_TEMP, "extracted")
                     if os.path.exists(extract_dir): shutil.rmtree(extract_dir)
                     os.makedirs(extract_dir)
-                    
+
                     try:
                         with zipfile.ZipFile(zip_path, 'r') as zip_ref:
                             zip_ref.extractall(extract_dir)
-                        
+
                         manifest_path = None
                         for root, dirs, files in os.walk(extract_dir):
                             if "manifest.json" in files:
                                 manifest_path = os.path.join(root, "manifest.json")
                                 break
-                        
+
                         if manifest_path:
                             with open(manifest_path, 'r', encoding='utf-8') as mf:
                                 m_data = json.load(mf)
@@ -543,12 +644,12 @@ def index():
                                     if mod.get("type") in ["data", "script"]:
                                         tipo_pack = "behavior"
                                         break
-                            
+
                             target_dir = RES_FOLDER if tipo_pack == "resources" else BEH_FOLDER
                             folder_name = os.path.basename(os.path.dirname(manifest_path))
                             if folder_name == "extracted" or not folder_name:
                                 folder_name = m_data.get("header", {}).get("name", "addon_nuevo")
-                            
+
                             final_dest = os.path.join(target_dir, folder_name)
                             if os.path.exists(final_dest): shutil.rmtree(final_dest)
                             shutil.move(os.path.dirname(manifest_path), final_dest)
@@ -557,7 +658,7 @@ def index():
                             mensaje = "Error: El archivo no contiene un manifest.json válido."
                     except Exception as e:
                         mensaje = f"Error al procesar el archivo: {e}"
-                    
+
                     if os.path.exists(UPLOAD_TEMP): shutil.rmtree(UPLOAD_TEMP)
                     disponibles = obtener_packs(folder)
 
@@ -581,7 +682,15 @@ def index():
         if not activos_cache:
             activos_cache = cargar_activos(json_dest, disponibles)
 
-    return render_template_string(HTML_TEMPLATE, disponibles=disponibles, activos=activos_cache, tipo=tipo, mensaje=mensaje, props=props)
+    return render_template_string(
+        HTML_TEMPLATE,
+        disponibles=disponibles,
+        activos=activos_cache,
+        tipo=tipo,
+        mensaje=mensaje,
+        props=props,
+        bool_keys=BOOL_KEYS,
+    )
 
 
 def console_platform_error():
