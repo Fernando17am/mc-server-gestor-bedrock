@@ -126,11 +126,11 @@ else
     echo "Tailscale ya está instalado."
 fi
 
-# 10. Instalar playit.gg (túnel público)
 if ! command -v playit >/dev/null 2>&1; then
     echo "Instalando playit.gg..."
-    curl -SsL https://playit-cloud.github.io/ppa/key.gpg | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/playit.gpg >/dev/null
-    echo "deb [signed-by=/etc/apt/trusted.gpg.d/playit.gpg] https://playit-cloud.github.io/ppa/data ./" | sudo tee /etc/apt/sources.list.d/playit.list
+    curl -SsL https://packages.playit.gg/keys/playit.gpg | gpg --dearmor | sudo tee /usr/share/keyrings/playit.gpg >/dev/null
+    sudo chmod 0644 /usr/share/keyrings/playit.gpg
+    sudo curl -fsSL -o /etc/apt/sources.list.d/playit.list https://packages.playit.gg/repo-files/playit-debian.list
     sudo apt update && sudo apt install -y playit
 else
     echo "playit.gg ya está instalado."
