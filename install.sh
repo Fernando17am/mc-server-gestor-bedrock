@@ -95,6 +95,15 @@ Restart=always
 WantedBy=multi-user.target
 EOF
 
+# 7b. Permitir a Flask controlar minecraft.service sin contraseña
+SYSTEMCTL_BIN=$(command -v systemctl || echo "/usr/bin/systemctl")
+SUDOERS_FILE="/etc/sudoers.d/mc-panel"
+sudo bash -c "cat > '$SUDOERS_FILE'" << EOF
+$USER_NAME ALL=(ALL) NOPASSWD: $SYSTEMCTL_BIN start minecraft, $SYSTEMCTL_BIN stop minecraft, $SYSTEMCTL_BIN restart minecraft
+EOF
+sudo chmod 0440 "$SUDOERS_FILE"
+sudo visudo -cf "$SUDOERS_FILE" >/dev/null 2>&1 || { echo "Error en sudoers, eliminando..."; sudo rm -f "$SUDOERS_FILE"; }
+
 sudo systemctl daemon-reload
 [ -f /etc/systemd/system/minecraft.service ] && sudo systemctl enable minecraft
 sudo systemctl enable --now gestor-minecraft
@@ -126,6 +135,7 @@ else
     echo "Tailscale ya está instalado."
 fi
 
+# 10. Instalar playit.gg (túnel público)
 if ! command -v playit >/dev/null 2>&1; then
     echo "Instalando playit.gg..."
     curl -SsL https://packages.playit.gg/keys/playit.gpg | gpg --dearmor | sudo tee /usr/share/keyrings/playit.gpg >/dev/null

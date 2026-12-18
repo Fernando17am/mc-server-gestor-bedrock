@@ -88,56 +88,18 @@ HTML_TEMPLATE = """
         h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); }
         h3 { margin: 0 0 10px; font-size: 18px; }
         .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
-        .box {
-            margin-top: 18px;
-            padding: clamp(16px, 2.5vw, 22px);
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            background: var(--card);
-        }
-        .msg {
-            margin: 16px 0 0;
-            padding: 12px 16px;
-            border: 1px solid #4d7a47;
-            border-radius: 9px;
-            background: #233f26;
-            color: #d9f5cc;
-            font-weight: 600;
-        }
+        .box { margin-top: 18px; padding: clamp(16px, 2.5vw, 22px); border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+        .msg { margin: 16px 0 0; padding: 12px 16px; border: 1px solid #4d7a47; border-radius: 9px; background: #233f26; color: #d9f5cc; font-weight: 600; }
         .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-        .tab {
-            padding: 10px 16px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            background: var(--card-soft);
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
-        }
+        .tab { padding: 10px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--card-soft); color: var(--text); text-decoration: none; font-weight: 700; font-size: 14px; }
         .tab.active { background: var(--green); border-color: var(--green); color: #0f1c0d; }
         label { display: block; margin: 12px 0 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
         input[type="text"], input[type="number"], input[type="password"], input[type="file"], select {
-            width: 100%;
-            padding: 11px 13px;
-            border: 1px solid #46634d;
-            border-radius: 8px;
-            background: #101914;
-            color: var(--text);
-            font: inherit;
-            outline: none;
+            width: 100%; padding: 11px 13px; border: 1px solid #46634d; border-radius: 8px;
+            background: #101914; color: var(--text); font: inherit; outline: none;
         }
         input:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(111, 191, 74, 0.25); }
-        button {
-            min-height: 40px;
-            padding: 9px 14px;
-            border: 0;
-            border-radius: 8px;
-            font: inherit;
-            font-weight: 800;
-            cursor: pointer;
-            transition: filter .15s, transform .12s;
-        }
+        button { min-height: 40px; padding: 9px 14px; border: 0; border-radius: 8px; font: inherit; font-weight: 800; cursor: pointer; transition: filter .15s, transform .12s; }
         button:hover { filter: brightness(1.08); transform: translateY(-1px); }
         .btn-gold { width: 100%; margin-top: 14px; background: linear-gradient(#f3d27e, #d7a549); color: #1a160c; }
         .btn-add { background: var(--green); color: #0e1c0c; }
@@ -145,31 +107,12 @@ HTML_TEMPLATE = """
         .btn-del { background: #9e4842; color: #fff; min-width: 38px; padding: 6px 10px; }
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 16px; }
         .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
-        .quick-card {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 14px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: var(--card-soft);
-        }
+        .quick-card { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card-soft); }
         .quick-card strong { font-size: 13px; display: block; }
         .quick-card small { color: var(--muted); font-size: 12px; }
         .btn-on { background: var(--green); color: #0d1c0c; min-width: 82px; }
         .btn-off { background: #85433c; color: #fce9e7; min-width: 82px; }
-        .item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            padding: 11px 13px;
-            margin: 8px 0;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            background: var(--card-soft);
-        }
+        .item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 13px; margin: 8px 0; border: 1px solid var(--line); border-radius: 9px; background: var(--card-soft); }
         .item-meta { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
         .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .list-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; }
@@ -181,55 +124,40 @@ HTML_TEMPLATE = """
         .row-form input { flex: 1; }
         .row-form button { background: var(--green-dark); color: var(--text); white-space: nowrap; }
         .screen {
-            min-height: 220px;
-            max-height: 360px;
-            overflow: auto;
-            margin: 10px 0 0;
-            padding: 14px;
-            border: 1px solid var(--line);
-            border-radius: 9px;
-            background: #0a0f0c;
-            color: #c5e8ba;
-            font: 12px/1.55 Consolas, "Courier New", monospace;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
+            min-height: 220px; max-height: 360px; overflow: auto; margin: 10px 0 0; padding: 14px;
+            border: 1px solid var(--line); border-radius: 9px; background: #0a0f0c; color: #c5e8ba;
+            font: 12px/1.55 Consolas, "Courier New", monospace; white-space: pre-wrap; overflow-wrap: anywhere;
         }
         .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .actions button { background: var(--green-dark); color: var(--text); font-size: 13px; }
         .actions .danger { background: #85433c; }
         .actions .util { background: var(--amber); }
-        @media (max-width: 560px) {
-            .row-form { flex-direction: column; align-items: stretch; }
-        }
+        @media (max-width: 560px) { .row-form { flex-direction: column; align-items: stretch; } }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <p class="eyebrow">Minecraft Bedrock · Panel Universal</p>
+            <p class="eyebrow">Minecraft Bedrock · Control directo systemd</p>
             <h1>Gestor del Servidor</h1>
-            <p class="subtitle">Consola tmux en vivo, control del servicio, configuración del mundo y gestión de addons.</p>
+            <p class="subtitle">Control independiente de tmux: inicia, detiene y reinicia el servicio de forma estable, consulta logs y configura tu mundo.</p>
         </header>
 
         {% if mensaje %}
             <div class="msg">{{ mensaje }}</div>
         {% endif %}
 
-        <!-- CONSOLA Y TERMINAL TMUX -->
+        <!-- CONTROL DEL SERVICIO Y LOGS (SIN TMUX) -->
         <section class="box">
             <div class="console-bar">
-                <h3>Consola en vivo (tmux: mc)</h3>
-                <span id="console-status" class="status-pill">Desconectada</span>
+                <h3>Control y registros del servidor (systemd)</h3>
+                <span id="console-status" class="status-pill">Desconectado</span>
             </div>
             <div class="row-form">
                 <input id="console-token" type="password" autocomplete="current-password" placeholder="Pega tu MC_PANEL_TOKEN">
                 <button type="button" id="console-connect">Conectar</button>
             </div>
-            <pre id="server-logs" class="screen">Ingresa tu MC_PANEL_TOKEN y pulsa Conectar para ver la consola del servidor.</pre>
-            <form id="cmd-form" class="row-form">
-                <input id="cmd-input" type="text" maxlength="256" autocomplete="off" placeholder="Comando de Minecraft (ej: list, op TuGamertag, whitelist add Amigo)">
-                <button type="submit">Enviar</button>
-            </form>
+            <pre id="server-logs" class="screen">Ingresa tu MC_PANEL_TOKEN y pulsa Conectar para ver el estado y los registros de minecraft.service.</pre>
             <div class="actions">
                 <button type="button" data-action="status">Estado</button>
                 <button type="button" data-action="start">Iniciar</button>
@@ -259,10 +187,9 @@ HTML_TEMPLATE = """
         </nav>
 
         {% if tipo == 'propiedades' %}
-            <!-- BOTONES RÁPIDOS -->
             <section class="box">
                 <h3>Botones rápidos</h3>
-                <p class="subtitle">Cambia estas opciones con un clic. Reinicia el servidor desde la consola para aplicar.</p>
+                <p class="subtitle">Cambia estas opciones con un clic y pulsa Reiniciar arriba para aplicar.</p>
                 <form method="POST">
                     <input type="hidden" name="tipo_actual" value="propiedades">
                     <div class="quick-grid">
@@ -294,7 +221,6 @@ HTML_TEMPLATE = """
                 </form>
             </section>
 
-            <!-- CONFIGURACIÓN COMPLETA -->
             <section class="box">
                 <h3>Configuración completa (server.properties)</h3>
                 <form method="POST">
@@ -349,7 +275,7 @@ HTML_TEMPLATE = """
                             <label>Protocolo de transporte (transport)</label>
                             <select name="transport">
                                 <option value="nethernet" {% if props.get('transport', 'nethernet') == 'nethernet' %}selected{% endif %}>nethernet (Por defecto)</option>
-                                <option value="raknet" {% if props.get('transport') == 'raknet' %}selected{% endif %}>raknet </option>
+                                <option value="raknet" {% if props.get('transport') == 'raknet' %}selected{% endif %}>raknet (Recomendado playit.gg)</option>
                             </select>
                         </div>
                         <div>
@@ -387,22 +313,20 @@ HTML_TEMPLATE = """
                         {% endfor %}
                     </div>
 
-                    <button type="submit" name="accion" value="guardar_props" class="btn-gold">💾 Guardar server.properties</button>
+                    <button type="submit" name="accion" value="guardar_props" class="btn-gold">Guardar server.properties</button>
                 </form>
             </section>
         {% else %}
-            <!-- SUBIDA DE PACKS -->
             <section class="box">
                 <h3>Subir complemento (.zip o .mcpack)</h3>
                 <p class="subtitle">Se clasifica automáticamente en Resource Packs o Behavior Packs leyendo su <code>manifest.json</code>.</p>
                 <form method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="tipo_actual" value="{{ tipo }}">
                     <input type="file" name="pack_file" required style="margin-top: 10px;">
-                    <button type="submit" name="accion" value="subir" class="btn-gold">📤 Subir y clasificar</button>
+                    <button type="submit" name="accion" value="subir" class="btn-gold">Subir y clasificar</button>
                 </form>
             </section>
 
-            <!-- LISTAS DE PACKS -->
             <section class="box">
                 <form method="POST">
                     <input type="hidden" name="tipo_actual" value="{{ tipo }}">
@@ -411,7 +335,7 @@ HTML_TEMPLATE = """
                     {% for p in disponibles %}
                         <div class="item">
                             <div><strong>{{ p.name }}</strong><span class="item-meta">Versión {{ p.version|join('.') }}</span></div>
-                            <button type="submit" name="accion" value="add_{{ loop.index0 }}" class="btn-add">＋ Añadir</button>
+                            <button type="submit" name="accion" value="add_{{ loop.index0 }}" class="btn-add">+ Añadir</button>
                         </div>
                     {% else %}
                         <div class="empty">No hay packs disponibles en esta sección.</div>
@@ -431,7 +355,7 @@ HTML_TEMPLATE = """
                         <div class="empty">Aún no hay packs activos en el mundo.</div>
                     {% endfor %}
 
-                    <button type="submit" name="accion" value="guardar" class="btn-gold">💾 Guardar orden en el mundo</button>
+                    <button type="submit" name="accion" value="guardar" class="btn-gold">Guardar orden en el mundo</button>
                 </form>
             </section>
         {% endif %}
@@ -466,10 +390,10 @@ HTML_TEMPLATE = """
 
             async function refreshLogs() {
                 try {
-                    const data = await api("/api/console/logs");
-                    logsEl.textContent = data.logs || "(Sin salida reciente)";
+                    const data = await api("/api/service/logs");
+                    logsEl.textContent = data.logs || "(Sin registros recientes)";
                     logsEl.scrollTop = logsEl.scrollHeight;
-                    statusEl.textContent = `Conectada · Minecraft: ${data.server_status}`;
+                    statusEl.textContent = `Servicio: ${data.server_status}`;
                 } catch (err) {
                     statusEl.textContent = "Error";
                     logsEl.textContent = err.message;
@@ -481,7 +405,7 @@ HTML_TEMPLATE = """
             async function refreshTask() {
                 if (!taskId) return;
                 try {
-                    const data = await api(`/api/console/tasks/${encodeURIComponent(taskId)}`);
+                    const data = await api(`/api/service/tasks/${encodeURIComponent(taskId)}`);
                     taskOutput.textContent = data.output || "(Esperando salida del script...)";
                     taskOutput.scrollTop = taskOutput.scrollHeight;
                     taskStatus.textContent = data.running ? "Tarea en ejecución..." : `Finalizada (código ${data.return_code})`;
@@ -496,24 +420,9 @@ HTML_TEMPLATE = """
             document.getElementById("console-connect").addEventListener("click", async () => {
                 sessionStorage.setItem("mcPanelToken", tokenInput.value);
                 await refreshLogs();
-                if (!logTimer && statusEl.textContent.startsWith("Conectada")) {
+                if (!logTimer && statusEl.textContent.startsWith("Servicio:")) {
                     logTimer = setInterval(refreshLogs, 4000);
                 }
-            });
-
-            document.getElementById("cmd-form").addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const input = document.getElementById("cmd-input");
-                if (!input.value.trim()) return;
-                try {
-                    const data = await api("/api/console/command", {
-                        method: "POST",
-                        body: JSON.stringify({ command: input.value })
-                    });
-                    statusEl.textContent = data.message;
-                    input.value = "";
-                    await refreshLogs();
-                } catch (err) { statusEl.textContent = err.message; }
             });
 
             document.querySelectorAll("[data-action]").forEach(btn => {
@@ -521,7 +430,7 @@ HTML_TEMPLATE = """
                     const action = btn.dataset.action;
                     if (["stop", "restart", "restore"].includes(action) && !confirm(`¿Confirmas "${btn.textContent.trim()}"?`)) return;
                     try {
-                        const data = await api("/api/console/action", {
+                        const data = await api("/api/service/action", {
                             method: "POST",
                             body: JSON.stringify({ action })
                         });
@@ -543,7 +452,7 @@ HTML_TEMPLATE = """
                 if (!taskId) return;
                 const input = document.getElementById("task-input");
                 try {
-                    const data = await api(`/api/console/tasks/${encodeURIComponent(taskId)}/input`, {
+                    const data = await api(`/api/service/tasks/${encodeURIComponent(taskId)}/input`, {
                         method: "POST",
                         body: JSON.stringify({ input: input.value })
                     });
@@ -558,7 +467,7 @@ HTML_TEMPLATE = """
 """
 
 # ================= UTILIDADES =================
-def console_error(msg, code):
+def api_error(msg, code):
     return jsonify(error=msg), code
 
 def limpiar_nombre(nombre):
@@ -648,11 +557,11 @@ def index():
                     actual = leer_propiedades().get(key, "false")
                     nuevo = "false" if actual == "true" else "true"
                     guardar_propiedades({key: nuevo})
-                    mensaje = f"{key} cambiado a {nuevo}. Reinicia el servidor para aplicar."
+                    mensaje = f"{key} cambiado a {nuevo}. Pulsa Reiniciar para aplicar."
             elif accion == "guardar_props":
                 nuevos = {k: request.form.get(k) for k in TEXT_OR_SELECT_KEYS + BOOL_KEYS if k in request.form}
                 guardar_propiedades(nuevos)
-                mensaje = "server.properties guardado. Reinicia el servidor para aplicar los cambios."
+                mensaje = "server.properties guardado. Pulsa Reiniciar para aplicar."
         props = leer_propiedades()
     else:
         folder = RES_FOLDER if tipo == "recursos" else BEH_FOLDER
@@ -733,15 +642,15 @@ def index():
         bool_keys=BOOL_KEYS,
     )
 
-# ================= API CONSOLA Y TERMINAL =================
+# ================= API SYSTEMD (SIN TMUX) =================
 def check_auth():
     if not sys.platform.startswith("linux"):
-        return console_error("La consola requiere ejecutarse en Linux.", 501)
+        return api_error("El control del servicio requiere ejecutarse en Linux.", 501)
     token = os.environ.get("MC_PANEL_TOKEN", "")
     if not token:
-        return console_error("Falta configurar MC_PANEL_TOKEN en el entorno.", 503)
+        return api_error("Falta configurar MC_PANEL_TOKEN en el entorno.", 503)
     if not hmac.compare_digest(token.encode(), request.headers.get("X-Panel-Token", "").encode()):
-        return console_error("Token inválido.", 401)
+        return api_error("Token inválido.", 401)
     return None
 
 def _read_output(proc, tid):
@@ -779,37 +688,22 @@ def _run_script(action):
         threading.Thread(target=_read_output, args=(proc, tid), daemon=True).start()
     return tid, None
 
-@app.get("/api/console/logs")
+@app.get("/api/service/logs")
 def api_logs():
     err = check_auth()
     if err:
         return err
     try:
         st = subprocess.run(["systemctl", "is-active", "minecraft"], capture_output=True, text=True, timeout=5)
-        if subprocess.run(["tmux", "has-session", "-t", "mc"], capture_output=True, timeout=3).returncode != 0:
-            return console_error("No existe la sesión tmux 'mc'. Inicia el servidor primero.", 409)
-        out = subprocess.run(["tmux", "capture-pane", "-p", "-t", "mc", "-S", "-120"], capture_output=True, text=True, timeout=5)
+        out = subprocess.run(
+            ["journalctl", "-u", "minecraft", "-n", "120", "--no-pager"],
+            capture_output=True, text=True, timeout=5
+        )
     except Exception as e:
-        return console_error(str(e), 503)
-    return jsonify(logs=out.stdout, server_status=st.stdout.strip() or "desconocido")
+        return api_error(str(e), 503)
+    return jsonify(logs=out.stdout or out.stderr, server_status=st.stdout.strip() or "inactivo")
 
-@app.post("/api/console/command")
-def api_command():
-    err = check_auth()
-    if err:
-        return err
-    cmd = (request.get_json(silent=True) or {}).get("command", "")
-    if not isinstance(cmd, str) or not cmd.strip() or len(cmd) > 256:
-        return console_error("Comando inválido.", 400)
-    if any(ord(c) < 32 or ord(c) == 127 for c in cmd):
-        return console_error("Caracteres no permitidos.", 400)
-    if subprocess.run(["tmux", "has-session", "-t", "mc"], capture_output=True, timeout=3).returncode != 0:
-        return console_error("No existe la sesión tmux 'mc'.", 409)
-    subprocess.run(["tmux", "send-keys", "-t", "mc", "-l", cmd.strip()], timeout=3)
-    subprocess.run(["tmux", "send-keys", "-t", "mc", "Enter"], timeout=3)
-    return jsonify(message="Comando enviado.")
-
-@app.post("/api/console/action")
+@app.post("/api/service/action")
 def api_action():
     err = check_auth()
     if err:
@@ -817,20 +711,20 @@ def api_action():
     action = (request.get_json(silent=True) or {}).get("action", "")
     if action == "status":
         st = subprocess.run(["systemctl", "is-active", "minecraft"], capture_output=True, text=True, timeout=5)
-        return jsonify(message=f"Estado: {st.stdout.strip() or 'desconocido'}")
+        return jsonify(message=f"Estado: {st.stdout.strip() or 'inactivo'}")
     if action in ADMIN_SCRIPTS:
         tid, msg = _run_script(action)
         if msg:
-            return console_error(msg, 409)
+            return api_error(msg, 409)
         return jsonify(task_id=tid, message=f"Ejecutando {ADMIN_SCRIPTS[action]}...")
     if action not in ("start", "stop", "restart"):
-        return console_error("Acción no válida.", 400)
+        return api_error("Acción no válida.", 400)
     res = subprocess.run(["sudo", "-n", "systemctl", action, "minecraft"], capture_output=True, text=True, timeout=15)
     if res.returncode != 0:
-        return console_error(res.stderr.strip() or "Permiso denegado en sudo systemctl.", 503)
-    return jsonify(message=f"Acción '{action}' enviada.")
+        return api_error(res.stderr.strip() or "Falta permiso sudo sin contraseña para systemctl.", 503)
+    return jsonify(message=f"Acción '{action}' ejecutada correctamente.")
 
-@app.get("/api/console/tasks/<tid>")
+@app.get("/api/service/tasks/<tid>")
 def api_task(tid):
     err = check_auth()
     if err:
@@ -838,21 +732,21 @@ def api_task(tid):
     with TASKS_LOCK:
         t = TASKS.get(tid)
         if not t:
-            return console_error("Tarea no encontrada.", 404)
+            return api_error("Tarea no encontrada.", 404)
         return jsonify(output="\n".join(t["output"]), running=t["process"].poll() is None, return_code=t["return_code"])
 
-@app.post("/api/console/tasks/<tid>/input")
+@app.post("/api/service/tasks/<tid>/input")
 def api_task_input(tid):
     err = check_auth()
     if err:
         return err
     val = (request.get_json(silent=True) or {}).get("input", "")
     if not isinstance(val, str) or len(val) > 256 or any(ord(c) < 32 or ord(c) == 127 for c in val):
-        return console_error("Entrada inválida.", 400)
+        return api_error("Entrada inválida.", 400)
     with TASKS_LOCK:
         t = TASKS.get(tid)
         if not t or t["process"].poll() is not None or not t["process"].stdin:
-            return console_error("La tarea ya terminó.", 409)
+            return api_error("La tarea ya terminó.", 409)
         t["process"].stdin.write(val + "\n")
         t["process"].stdin.flush()
     return jsonify(message="Respuesta enviada.")
