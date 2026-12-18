@@ -20,5 +20,6 @@ Suite portable en Bash y Python (Flask) organizada en `~/mc_server` para instala
 
 1. Clona o descarga este repositorio en tu servidor Ubuntu/Debian:
    ```bash
-   git clone <URL_DE_TU_REPOSITORIO>
-   cd <NOMBRE_DE_LA_CARPETA>
+   git clone https://github.com/Fernando17am/mc-server-gestor-bedrock.git
+   cd mc-server-gestor-bedrock
+   bash install.sh
