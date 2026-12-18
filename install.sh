@@ -118,6 +118,24 @@ if [ -n "$MC_URL" ]; then
     fi
 fi
 
+# 9. Instalar Tailscale (acceso privado)
+if ! command -v tailscale >/dev/null 2>&1; then
+    echo "Instalando Tailscale..."
+    curl -fsSL https://tailscale.com/install.sh | sh
+else
+    echo "Tailscale ya está instalado."
+fi
+
+# 10. Instalar playit.gg (túnel público)
+if ! command -v playit >/dev/null 2>&1; then
+    echo "Instalando playit.gg..."
+    curl -SsL https://playit-cloud.github.io/ppa/key.gpg | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/playit.gpg >/dev/null
+    echo "deb [signed-by=/etc/apt/trusted.gpg.d/playit.gpg] https://playit-cloud.github.io/ppa/data ./" | sudo tee /etc/apt/sources.list.d/playit.list
+    sudo apt update && sudo apt install -y playit
+else
+    echo "playit.gg ya está instalado."
+fi
+
 echo "=== ¡Instalación universal completada en $MC_SERVER_DIR! ==="
 echo "=========================================="
 echo "Token del panel web (MC_PANEL_TOKEN):"
